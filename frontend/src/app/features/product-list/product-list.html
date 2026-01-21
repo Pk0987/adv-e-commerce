@@ -1,0 +1,30 @@
+<div class="container">
+    @if (isLoggedIn) {
+        <div class="header">
+            <h2>Featured Products</h2>
+            <button class="btn btn-primary" (click)="refresh()">Refresh</button>
+        </div>
+        
+        <div class="product-grid">
+            @for (product of products$ | async; track product.id) {
+                <div class="glass-panel product-card">
+                    <div class="card-content">
+                        <h3>{{ product.name }}</h3>
+                        <p>{{ product.description }}</p>
+                    </div>
+                    <div class="card-footer">
+                        <div class="price-tag">{{ product.price | currency }}</div>
+                        <button class="btn btn-primary" (click)="buy(product)">Buy Now</button>
+                    </div>
+                </div>
+            } @empty {
+               <p>No products found or loading...</p> 
+            }
+        </div>
+    } @else {
+        <div class="glass-panel center-msg">
+            <h2>Welcome to E-Shop</h2>
+            <p>Please log in to view our exclusive products.</p>
+        </div>
+    }
+</div>

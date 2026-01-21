@@ -1,0 +1,20 @@
+<div class="min-h-screen">
+  <nav class="glass-panel" style="position: sticky; top: 1rem; margin: 0 1rem; z-index: 50; display: flex; justify-content: space-between; align-items: center; padding: 1rem;">
+    <div style="font-size: 1.5rem; font-weight: bold; background: linear-gradient(to right, var(--primary-color), var(--secondary-color)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+      E-Shop
+    </div>
+    
+    <div style="display: flex; gap: 1rem; align-items: center;">
+      @if (isLoggedIn) {
+        <span>Welcome, {{ userName }}</span>
+        <button class="btn btn-primary" (click)="logout()">Logout</button>
+      } @else {
+        <button class="btn btn-primary" (click)="login()">Login</button>
+      }
+    </div>
+  </nav>
+
+  <main style="padding: 2rem;">
+    <router-outlet></router-outlet>
+  </main>
+</div>
