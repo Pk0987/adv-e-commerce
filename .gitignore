@@ -40,3 +40,8 @@ mongo-data
 /postgres-inventory/
 /postgres-order/
 /grafana/
+
+### Frontend ###
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
